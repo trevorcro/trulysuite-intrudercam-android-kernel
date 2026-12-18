@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Truly Intruder Cam's Device Administrator policy. Only "watch-login" is
+     asked for: it is what makes Android call onPasswordFailed /
+     onPasswordSucceeded (a wrong or right PIN/pattern/password at the lock
+     screen). The app changes no password policy and locks nothing. -->
+<device-admin xmlns:android="http://schemas.android.com/apk/res/android">
+    <uses-policies>
+        <watch-login />
+    </uses-policies>
+</device-admin>

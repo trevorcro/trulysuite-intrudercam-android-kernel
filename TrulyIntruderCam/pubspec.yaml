@@ -1,0 +1,69 @@
+name: truly_intruder_cam
+description: "Truly Intruder Cam: after the phone is unlocked it quietly records a short front-camera video, with the date and time burned into the picture, so you can see who got into your phone. The clips are kept in the app, behind a password."
+# ANDROID ONLY, NEVER FOR iPHONE (the user decided, 2026-12-14): iOS tells no
+# app when the phone is unlocked and lets none use the camera in the
+# background, so this cannot work on an iPhone and Apple would reject it. Do
+# not add an ios/ folder. apple_build.ps1 refuses this app.
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # The small settings + the password hash. (The clips' folder path comes
+  # from the native side over the method channel.)
+  shared_preferences: ^2.3.2
+  # The password is kept only as a salted SHA-256 hash.
+  crypto: ^3.0.5
+  # Playing a clip back in the app.
+  video_player: ^2.9.2
+  # Asking for Camera, Microphone and notifications at runtime.
+  permission_handler: ^11.3.1
+  # The capture's date/time, shown in the list.
+  intl: ^0.20.2
+  # Share a clip out through Android's share sheet (WhatsApp, Gmail, Drive…) so
+  # you can send one to yourself. The receiving app does the upload, so this app
+  # keeps no INTERNET permission. The repo's one sharing library (used by
+  # truly_media's shareOutside, truly_chat_ui…). share_plus bundles its own
+  # FileProvider, so no manifest work is needed.
+  share_plus: ^13.3.1
+  # FFmpeg with drawtext (libfreetype): the native CaptureService calls it to
+  # burn the date and time into each frame. The FULL build is the only one with
+  # text rendering (the repo's shared truly_ffmpeg is audio-only). full_gpl
+  # (with x264) is not published, so the burn re-encodes with the built-in
+  # mpeg4 encoder instead. Pulled in for its Android AAR, which CaptureService
+  # calls from Kotlin. App is not released, so the larger binary is fine.
+  ffmpeg_kit_flutter_new_full: ^3.0.0
+  # The Truly apps' shared slider, its value always above the thumb
+  # (TrulyValueSlider, the user asked, 2026-11-28: "Use this style for all
+  # sliders").
+  truly_ui:
+    path: ../packages/truly_ui
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  # tool/store_screens_test.dart's helpers (Google Play's screenshots).
+  truly_store_screens:
+    path: ../packages/truly_store_screens
+  flutter_launcher_icons: ^0.14.4
+
+# The Truly Suite "watching eye" icon (the user picked option #3,
+# 2026-11-24); drawn by branding/truly-suite-icons (suite_icons.js
+# 'intrudercam') into assets/icon, then flutter_launcher_icons.
+flutter_launcher_icons:
+  image_path: "assets/icon/app_icon.png"
+  android: true
+  adaptive_icon_background: "assets/icon/app_icon_background.png"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  adaptive_icon_foreground_inset: 0
+  min_sdk_android: 24
+
+flutter:
+  uses-material-design: true
