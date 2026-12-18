@@ -379,8 +379,25 @@ def main():
                 print("  validated")
             return code, took
 
+        def draft_only(e):
+            # An app never published (2026-12-18, Pocket's first GitHub
+            # run): Play says so at validate or commit, not at the track.
+            return (args.status == "auto" and e.resp.status == 400
+                    and "draft app" in short(e).lower())
+
         first = "draft" if args.status == "draft" else "completed"
-        code, took = release(edit_id, {t: first for t in tracks})
+        try:
+            code, took = release(edit_id, {t: first for t in tracks})
+        except HttpError as e:
+            if not draft_only(e):
+                raise
+            print(f"  Play takes only drafts for this app: {short(e)}")
+            try:
+                edits.delete(packageName=pkg, editId=edit_id).execute()
+            except HttpError:
+                pass
+            edit_id = edits.insert(packageName=pkg, body={}).execute()["id"]
+            code, took = release(edit_id, {t: "draft" for t in tracks})
         if not took:
             edits.delete(packageName=pkg, editId=edit_id).execute()
             report(f"build {code}: no track took it; nothing committed")
@@ -403,6 +420,9 @@ def main():
             if e.resp.status != 400:
                 raise
             print(f"  commit refused: {short(e)}")
+            if draft_only(e):
+                took = {t: "draft" for t in took}
+                all_draft = True
             held = not all_draft
             print("  uploading again, committing " + ("with" if held else "without") + " the flag")
             edit_id = edits.insert(packageName=pkg, body={}).execute()["id"]
