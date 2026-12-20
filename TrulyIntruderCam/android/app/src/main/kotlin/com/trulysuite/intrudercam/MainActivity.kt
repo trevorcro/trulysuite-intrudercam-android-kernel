@@ -158,7 +158,7 @@ class MainActivity : FlutterActivity() {
             putExtra(DevicePolicyManager.EXTRA_DEVICE_ADMIN, adminComponent())
             putExtra(
                 DevicePolicyManager.EXTRA_ADD_EXPLANATION,
-                "Truly Intruder Cam uses this only to notice a wrong PIN, pattern or password at the lock screen, so it can record who tried. It never locks your phone or changes your PIN.",
+                "Intruder Cam by Truly Suite uses this only to notice a wrong PIN, pattern or password at the lock screen, so it can record who tried. It never locks your phone or changes your PIN.",
             )
         }
         startActivity(intent)

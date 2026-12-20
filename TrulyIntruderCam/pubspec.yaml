@@ -6,7 +6,10 @@ description: "Truly Intruder Cam: after the phone is unlocked it quietly records
 # not add an ios/ folder. apple_build.ps1 refuses this app.
 publish_to: 'none'
 
-version: 0.1.0+1
+# The build number starts above 2026121102, the date-style versionCode it
+# went out as on Google Play (2026-12-11): Android refuses an install whose
+# number is lower than the one on the phone (found 2026-12-19).
+version: 0.1.0+2026121102
 
 environment:
   sdk: ">=3.4.0 <4.0.0"

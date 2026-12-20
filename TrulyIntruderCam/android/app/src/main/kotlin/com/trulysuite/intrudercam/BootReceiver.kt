@@ -56,7 +56,7 @@ class BootReceiver : BroadcastReceiver() {
         }
         val n = builder
             .setContentTitle("Protection is off since the restart")
-            .setContentText("Open Truly Intruder Cam to turn it back on.")
+            .setContentText("Open Intruder Cam by Truly Suite to turn it back on.")
             .setSmallIcon(android.R.drawable.ic_menu_camera)
             .setContentIntent(open)
             .setAutoCancel(true)

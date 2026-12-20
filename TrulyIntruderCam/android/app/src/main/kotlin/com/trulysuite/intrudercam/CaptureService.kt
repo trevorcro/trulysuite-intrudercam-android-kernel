@@ -88,7 +88,7 @@ class CaptureService : Service() {
             mgr.deleteNotificationChannel(OLD_CHANNEL)
             val chan = NotificationChannel(
                 CHANNEL, "Protection", NotificationManager.IMPORTANCE_LOW,
-            ).apply { setShowBadge(false); description = "Shown while Truly Intruder Cam is watching." }
+            ).apply { setShowBadge(false); description = "Shown while Intruder Cam by Truly Suite is watching." }
             mgr.createNotificationChannel(chan)
         }
         val open = PendingIntent.getActivity(
@@ -172,7 +172,7 @@ class CaptureService : Service() {
         val common = "${fontOpt}fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=10:shadowcolor=black:shadowx=1:shadowy=1"
         val line1 = "drawtext=${common}:fontsize=30:x=20:y=h-th-20:text='$label   $when1'"
         // A ticking +MM.SS so the clip cannot look like a single frozen frame.
-        val line2 = "drawtext=${common}:fontsize=22:x=20:y=20:text='Truly Intruder Cam   +%{pts\\:hms}'"
+        val line2 = "drawtext=${common}:fontsize=22:x=20:y=20:text='Intruder Cam by Truly Suite   +%{pts\\:hms}'"
         // mpeg4 is a built-in encoder (no x264/openh264 needed); good enough for
         // a short clip and plays back on Android.
         val cmd = "-y -i ${q(raw.absolutePath)} -vf \"$line1,$line2\" -c:v mpeg4 -q:v 5 -pix_fmt yuv420p -an -movflags +faststart ${q(out.absolutePath)}"
